@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.env
+.astro/
+.superpowers/
+site/public/presskit/*.zip

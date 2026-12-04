@@ -1,0 +1,25 @@
+---
+import IconeZap from './IconeZap.astro';
+import { t } from '../i18n/textos';
+import type { Idioma } from '../dados/jogos';
+import { emailContato, telefoneExibicao, urlWhatsapp, urlGithub, urlLinkedin } from '../dados/estudio';
+
+interface Props { idioma: Idioma; compacto?: boolean }
+const { idioma, compacto = false } = Astro.props;
+---
+<div class:list={['redes', { compacto }]}>
+  <a class="botao botao-principal zap" href={urlWhatsapp(idioma)} target="_blank" rel="noopener"><IconeZap />{t(idioma, 'zap.botao')}</a>
+  <p class="tel"><span>{t(idioma, 'zap.telefone')}</span> <b>{telefoneExibicao}</b></p>
+  <p class="mail"><a href={`mailto:${emailContato}`}>{emailContato}</a></p>
+  <p class="soc"><a href={urlGithub} target="_blank" rel="noopener">GitHub</a> · <a href={urlLinkedin} target="_blank" rel="noopener">LinkedIn</a></p>
+</div>
+
+<style>
+  .redes { display: grid; gap: 10px; justify-items: start; }
+  .redes p { margin: 0; }
+  .zap { display: inline-flex; align-items: center; gap: 10px; }
+  .tel span { color: var(--texto-suave); font-size: 0.9rem; margin-right: 6px; }
+  .tel b { white-space: nowrap; user-select: text; font-size: 1.1rem; }
+  .mail { word-break: break-all; }
+  .parceria .redes, :global(.parceria) .redes { justify-items: center; }
+</style>

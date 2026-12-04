@@ -1,0 +1,46 @@
+---
+import { t } from '../i18n/textos';
+import type { Idioma } from '../dados/jogos';
+
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+---
+<section class="secao historia" id="historia">
+  <div class="recipiente grade">
+    <div class="revelar">
+      <span class="rotulo">{t(idioma, 'hist.rotulo')}</span>
+      <h2>{t(idioma, 'hist.titulo')}</h2>
+      <p class="texto">{t(idioma, 'hist.texto1')}</p>
+      <p class="suave">{t(idioma, 'hist.texto2')}</p>
+    </div>
+    <div class="perfil revelar" style="--atraso:0.15s">
+      <img class="avatar" src="/marca/junior.webp" alt="Junior Rodrigues" width="160" height="160" loading="lazy" />
+      <p class="pnome">Junior Rodrigues</p>
+      <p class="papel">{idioma === "pt" ? "Fundador e diretor criativo" : "Founder and creative director"}</p>
+      <ul class="tags">
+        {["Java", "Spring Boot", "TypeScript", "React Native", "Godot 4", idioma === "pt" ? "Agentes de IA" : "AI agents"].map((x) => <li>{x}</li>)}
+      </ul>
+      <div class="links">
+        <a href="https://github.com/juniorcarlito20" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com/in/junior-rodrigues-b63b4640b" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <p class="lema">{t(idioma, "hist.lema")}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grade { display: grid; gap: 48px; align-items: center; grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .grade { grid-template-columns: 1.1fr 1fr; gap: 80px; } }
+  .texto { font-size: 1.25rem; color: var(--texto); }
+  .perfil { text-align: center; padding: clamp(28px, 6vw, 48px) 24px; border-radius: 28px; border: 1px solid var(--borda); background: radial-gradient(ellipse at 30% 0%, rgba(34, 211, 238, 0.14), transparent 60%), radial-gradient(ellipse at 80% 100%, rgba(168, 85, 247, 0.18), transparent 60%), rgba(255, 255, 255, 0.025); }
+  .avatar { display: block; width: 132px; height: 132px; margin: 0 auto 18px; border-radius: 50%; object-fit: cover; border: 3px solid transparent; background: linear-gradient(#0b0f17, #0b0f17) padding-box, linear-gradient(135deg, var(--ciano), #a855f7) border-box; box-shadow: 0 0 40px rgba(168, 85, 247, 0.35); }
+  .pnome { margin: 0; font-family: var(--fonte-titulo); font-weight: 800; font-size: 1.6rem; color: var(--texto); }
+  .papel { margin: 4px 0 18px; color: var(--texto-suave); }
+  .tags { list-style: none; padding: 0; margin: 0 0 20px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .tags li { padding: 5px 12px; border-radius: 999px; border: 1px solid var(--borda); font-size: 0.85rem; color: var(--texto); }
+  .links { display: flex; gap: 12px; justify-content: center; }
+  .links a { padding: 9px 18px; border-radius: 12px; border: 1px solid var(--borda); color: var(--texto); text-decoration: none; font-weight: 600; }
+  .links a:hover { border-color: var(--ciano); }
+  .lema { margin: 26px 0 0; font-family: var(--fonte-titulo); font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; font-size: 0.85rem; color: var(--texto-suave); }
+</style>

@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import type { Idioma } from '../dados/jogos';
+import { emailContato, nomeEstudio } from '../dados/estudio';
+
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const pt = idioma === 'pt';
+const atualizado = pt ? '4 de dezembro de 2026' : 'December 4, 2026';
+---
+<Base idioma={idioma} titulo={pt ? 'Política de privacidade' : 'Privacy policy'} caminho="/privacidade/">
+  <section class="secao pagina">
+    <div class="recipiente texto-legal">
+      <span class="rotulo">{nomeEstudio}</span>
+      <h1>{pt ? 'Política de privacidade' : 'Privacy policy'}</h1>
+      <p class="suave">{pt ? `Atualizada em ${atualizado}.` : `Last updated ${atualizado}.`}</p>
+      {pt ? (
+        <>
+          <p>Esta política vale para os jogos <b>Tiny Ninja Village</b>, <b>Futsal Legends</b> e <b>Last Shelter</b>, publicados por {nomeEstudio} (responsável: Junior Rodrigues, Brasil), e para este site.</p>
+          <h2>Nos jogos</h2>
+          <ul>
+            <li>Os jogos <b>não pedem cadastro</b> e <b>não coletam dados pessoais</b> como nome, e-mail, localização, contatos ou fotos.</li>
+            <li>O progresso (vila, time, atleta, configurações) fica salvo <b>somente no seu aparelho</b>. Se você desinstalar o jogo, esses dados são apagados.</li>
+            <li>Os jogos <b>não têm anúncios</b> e <b>não usam ferramentas de análise ou rastreamento</b> de terceiros.</li>
+            <li>No Futsal Legends, o modo "Amigos" conecta aparelhos na <b>mesma rede Wi-Fi</b>. Os dados da partida passam só entre esses aparelhos e não são enviados para nós.</li>
+            <li>Os jogos também são distribuídos por <b>download direto (APK)</b> pelo site e pelo GitHub, com o mesmo compromisso: nenhum dado é coletado.</li>
+            <li>Se uma versão futura passar a coletar algum dado, esta página será atualizada antes, explicando o quê e por quê.</li>
+          </ul>
+          <h2>Neste site</h2>
+          <ul>
+            <li>Os formulários "me avise" e "contato" guardam o que você digita (e-mail e, no contato, nome, empresa e mensagem) apenas para responder você ou avisar sobre lançamentos.</li>
+            <li>Não vendemos nem compartilhamos esses dados com ninguém.</li>
+            <li>Você pode pedir a qualquer momento para ver, corrigir ou apagar seus dados (LGPD), escrevendo para o e-mail abaixo.</li>
+          </ul>
+          <h2>Crianças</h2>
+          <p>Os jogos não são direcionados a menores de 13 anos e não coletam dados de nenhum usuário.</p>
+          <h2>Contato</h2>
+          <p>Dúvidas ou pedidos sobre privacidade: <a href={`mailto:${emailContato}`}>{emailContato}</a></p>
+        </>
+      ) : (
+        <>
+          <p>This policy covers the games <b>Tiny Ninja Village</b>, <b>Futsal Legends</b> and <b>Last Shelter</b>, published by {nomeEstudio} (responsible: Junior Rodrigues, Brazil), and this website.</p>
+          <h2>In the games</h2>
+          <ul>
+            <li>The games <b>require no sign-up</b> and <b>collect no personal data</b> such as name, email, location, contacts or photos.</li>
+            <li>Progress (village, team, athlete, settings) is stored <b>only on your device</b>. Uninstalling the game deletes it.</li>
+            <li>The games have <b>no ads</b> and use <b>no third-party analytics or tracking tools</b>.</li>
+            <li>In Futsal Legends, "Friends" mode connects devices on the <b>same Wi-Fi network</b>. Match data travels only between those devices and is not sent to us.</li>
+            <li>The games are also distributed as a <b>direct download (APK)</b> from this website and GitHub, with the same commitment: no data is collected.</li>
+            <li>If a future version starts collecting any data, this page will be updated first, explaining what and why.</li>
+          </ul>
+          <h2>On this website</h2>
+          <ul>
+            <li>The "notify me" and "contact" forms store what you type (email and, for contact, name, company and message) only to reply to you or tell you about launches.</li>
+            <li>We do not sell or share this data with anyone.</li>
+            <li>You can ask at any time to see, correct or delete your data by writing to the email below.</li>
+          </ul>
+          <h2>Children</h2>
+          <p>The games are not directed at children under 13 and collect no data from any user.</p>
+          <h2>Contact</h2>
+          <p>Privacy questions or requests: <a href={`mailto:${emailContato}`}>{emailContato}</a></p>
+        </>
+      )}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .texto-legal { max-width: 760px; }
+  .texto-legal h2 { margin-top: 2rem; font-size: 1.35rem; }
+  .texto-legal li { margin: 0.5rem 0; color: var(--texto); }
+  .texto-legal p { color: var(--texto); }
+</style>

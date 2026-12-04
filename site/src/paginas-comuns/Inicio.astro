@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import Abertura from '../components/Abertura.astro';
+import CartaoJogo from '../components/CartaoJogo.astro';
+import ComoCriamos from '../components/ComoCriamos.astro';
+import Historia from '../components/Historia.astro';
+import FormAvisar from '../components/FormAvisar.astro';
+import { t } from '../i18n/textos';
+import { jogos, type Idioma } from '../dados/jogos';
+
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+---
+<Base idioma={idioma} caminho="/">
+  <Abertura idioma={idioma} />
+
+  <section class="secao vitrine" id="jogos">
+    <div class="recipiente">
+      <div class="cabeca revelar">
+        <span class="rotulo">{t(idioma, 'nav.jogos')}</span>
+        <h2>{t(idioma, 'vitrine.titulo')}</h2>
+        <p class="suave">{t(idioma, 'vitrine.sub')}</p>
+      </div>
+      <div class="cartoes">
+        {jogos.map((j, i) => <CartaoJogo jogo={j} idioma={idioma} atraso={i * 0.12} />)}
+      </div>
+    </div>
+  </section>
+
+  <ComoCriamos idioma={idioma} />
+  <Historia idioma={idioma} />
+
+  <section class="secao avisar-secao" id="avise-me">
+    <div class="recipiente revelar">
+      <FormAvisar idioma={idioma} />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cabeca { max-width: 720px; margin-bottom: 52px; }
+  .cabeca p { font-size: 1.2rem; }
+  .cartoes { display: grid; gap: 28px; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .cartoes { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1060px) { .cartoes { grid-template-columns: repeat(3, 1fr); } }
+  .avisar-secao { padding-top: 20px; }
+</style>

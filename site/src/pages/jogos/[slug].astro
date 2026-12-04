@@ -1,0 +1,10 @@
+---
+import JogoPagina from '../../paginas-comuns/Jogo.astro';
+import { jogos } from '../../dados/jogos';
+
+export function getStaticPaths() {
+  return jogos.map((jogo) => ({ params: { slug: jogo.slug }, props: { jogo } }));
+}
+const { jogo } = Astro.props;
+---
+<JogoPagina jogo={jogo} idioma="pt" />

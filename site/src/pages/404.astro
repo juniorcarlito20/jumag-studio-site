@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { t } from '../i18n/textos';
+---
+<Base idioma="pt" titulo={t('pt', 'erro.titulo')} semIndexar>
+  <section class="secao erro">
+    <div class="recipiente">
+      <span class="rotulo">404</span>
+      <h1 class="grad-texto">{t('pt', 'erro.titulo')}</h1>
+      <p class="suave">{t('pt', 'erro.texto')}</p>
+      <a class="botao botao-principal" href="/">{t('pt', 'erro.voltar')}</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .erro { min-height: 80svh; display: grid; align-items: center; padding-top: calc(var(--cabecalho) + 40px); }
+  .erro p { font-size: 1.2rem; margin-bottom: 28px; }
+</style>

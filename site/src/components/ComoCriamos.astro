@@ -1,0 +1,84 @@
+---
+import { t } from '../i18n/textos';
+import { processo } from '../dados/processo';
+import type { Idioma } from '../dados/jogos';
+
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const passos = [1, 2, 3, 4, 5] as const;
+const milhar = (n: number) => n.toLocaleString(idioma === 'pt' ? 'pt-BR' : 'en-US');
+const numeros = [
+  { v: processo.planos, r: t(idioma, 'num.planos') },
+  { v: processo.arquivosDeTeste, r: t(idioma, 'num.testes') },
+  { v: processo.casosDeTeste, r: t(idioma, 'num.casos'), mais: true },
+  { v: processo.apks, r: t(idioma, 'num.apks') },
+  { v: processo.versoesNoMesmoDia, r: t(idioma, 'num.dia') },
+  { v: processo.jogosEmProducao, r: t(idioma, 'num.jogos') },
+];
+const video = idioma === 'pt' ? '/midia/geral/como-criamos.mp4' : '/midia/geral/como-criamos-en.mp4';
+---
+<section class="secao como" id="como-criamos">
+  <div class="recipiente">
+    <div class="cabeca revelar">
+      <span class="rotulo">{t(idioma, 'como.rotulo')}</span>
+      <h2 class="grad-texto brilho">{t(idioma, 'como.titulo')}</h2>
+      <p class="suave texto">{t(idioma, 'como.texto')}</p>
+    </div>
+
+    <ol class="passos">
+      {passos.map((n, i) => (
+        <li class="passo revelar" style={`--atraso:${i * 0.08}s`}>
+          <span class="n" aria-hidden="true">{n}</span>
+          <h3>{t(idioma, `como.p${n}.titulo`)}</h3>
+          <p class="suave">{t(idioma, `como.p${n}.texto`)}</p>
+        </li>
+      ))}
+    </ol>
+
+    <div class="dupla">
+      <div class="revelar">
+        <h3 class="sub-titulo">{t(idioma, 'como.numeros')}</h3>
+        <ul class="numeros">
+          {numeros.map((n) => (
+            <li class="numero">
+              <strong>{n.mais && <small>{t(idioma, 'num.mais')} </small>}{milhar(n.v)}</strong>
+              <span>{n.r}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="suave nota">{t(idioma, 'num.nota')}</p>
+      </div>
+      <figure class="video revelar" style="--atraso:0.12s">
+        <video controls preload="metadata" playsinline aria-label={t(idioma, 'como.video')}>
+          <source src={`${video}#t=4`} type="video/mp4" />
+        </video>
+        <figcaption>{t(idioma, 'como.video')}</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+  .como { background: linear-gradient(180deg, transparent, rgba(16, 23, 39, 0.7) 20%, rgba(16, 23, 39, 0.7) 80%, transparent); }
+  .cabeca { max-width: 760px; margin-bottom: 56px; }
+  .texto { font-size: 1.2rem; }
+  .passos { list-style: none; padding: 0; margin: 0 0 72px; display: grid; gap: 18px; grid-template-columns: 1fr; counter-reset: p; }
+  @media (min-width: 640px) { .passos { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .passos { grid-template-columns: repeat(5, 1fr); } }
+  .passo { position: relative; padding: 26px 22px 24px; border-radius: 20px; background: linear-gradient(165deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015)); border: 1px solid var(--borda); }
+  .passo .n { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; margin-bottom: 18px; background: var(--grad); color: #04101a; font-family: var(--fonte-titulo); font-weight: 800; font-style: italic; font-size: 1.2rem; }
+  .passo h3 { font-size: 1.2rem; }
+  .passo p { margin: 0; font-size: 0.97rem; }
+  .dupla { display: grid; gap: 40px; align-items: center; grid-template-columns: 1fr; }
+  @media (min-width: 960px) { .dupla { grid-template-columns: 1.05fr 1fr; gap: 64px; } }
+  .sub-titulo { font-size: 1.1rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ciano); font-style: normal; margin-bottom: 22px; }
+  .numeros { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .numero { padding: 20px 18px; border-radius: 18px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--borda); }
+  .numero strong { display: block; font-family: var(--fonte-titulo); font-weight: 800; font-style: italic; font-size: clamp(2rem, 6vw, 2.8rem); line-height: 1; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .numero small { font-size: 0.45em; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; font-style: normal; }
+  .numero span { display: block; margin-top: 8px; font-size: 0.92rem; color: var(--texto-suave); line-height: 1.35; }
+  .nota { font-size: 0.82rem; margin-top: 14px; }
+  .video { margin: 0; border-radius: 22px; overflow: hidden; border: 1px solid rgba(168, 85, 247, 0.4); box-shadow: 0 30px 80px -30px rgba(168, 85, 247, 0.55); background: #000; }
+  .video video { width: 100%; aspect-ratio: 16 / 9; background: #000; }
+  .video figcaption { padding: 12px 18px; font-size: 0.9rem; color: var(--texto-suave); }
+</style>

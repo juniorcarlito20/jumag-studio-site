@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import FormContato from '../components/FormContato.astro';
+import { t } from '../i18n/textos';
+import { url } from '../lib/rotas';
+import { jogos, type Idioma } from '../dados/jogos';
+import ContatoRedes from '../components/ContatoRedes.astro';
+
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+---
+<Base idioma={idioma} titulo={t(idioma, 'contato.titulo')} caminho="/contato/">
+  <section class="secao pagina">
+    <div class="recipiente grade">
+      <div class="revelar">
+        <span class="rotulo">{t(idioma, 'contato.titulo')}</span>
+        <h1>{t(idioma, 'contato.titulo')}</h1>
+        <p class="suave intro">{t(idioma, 'contato.sub')}</p>
+        <div class="lado painel">
+          <h2>{t(idioma, 'contato.direto')}</h2>
+          <ContatoRedes idioma={idioma} />
+          <h2 class="sep">{t(idioma, 'contato.links')}</h2>
+          <ul>
+            {jogos.map((j) => <li><a href={url(idioma, `/jogos/${j.slug}/`)}>{j.nome}</a></li>)}
+            <li><a href={url(idioma, '/imprensa/')}>{t(idioma, 'nav.empresas')}</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="revelar" style="--atraso:0.12s">
+        <FormContato idioma={idioma} />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .pagina { padding-top: calc(var(--cabecalho) + 64px); }
+  .grade { display: grid; gap: 48px; grid-template-columns: 1fr; align-items: start; }
+  @media (min-width: 960px) { .grade { grid-template-columns: 1fr 1.2fr; gap: 72px; } }
+  .intro { font-size: 1.2rem; }
+  .lado { margin-top: 28px; }
+  .lado h2 { font-size: 0.85rem; font-style: normal; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ciano); font-weight: 700; }
+  .email { font-family: var(--fonte-titulo); font-weight: 700; font-size: clamp(1.2rem, 4.4vw, 1.6rem); word-break: break-all; }
+  .sep { margin-top: 24px; }
+  .lado ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+</style>

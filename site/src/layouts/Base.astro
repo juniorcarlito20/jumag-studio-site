@@ -1,0 +1,166 @@
+---
+import '@fontsource/saira/latin-700.css';
+import '@fontsource/saira/latin-800-italic.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-600.css';
+import '../styles/global.css';
+import { t } from '../i18n/textos';
+import { url } from '../lib/rotas';
+import { jogos, type Idioma } from '../dados/jogos';
+import { nomeEstudio, nomeCurto, lema, emailContato, urlSite, telefoneExibicao, urlWhatsapp, urlGithub, urlLinkedin } from '../dados/estudio';
+import IconeZap from '../components/IconeZap.astro';
+
+interface Props {
+  idioma: Idioma;
+  titulo?: string;
+  descricao?: string;
+  /** Caminho sem prefixo de idioma, ex.: "/imprensa/". Usado na troca PT/EN e nos hreflang. */
+  caminho?: string;
+  imagem?: string;
+  semIndexar?: boolean;
+}
+const { idioma, titulo, descricao, caminho = '/', imagem = '/marca/og.png', semIndexar = false } = Astro.props;
+const outro: Idioma = idioma === 'pt' ? 'en' : 'pt';
+const tituloCompleto = titulo ? `${titulo} · ${nomeEstudio}` : `${nomeEstudio} · ${lema}`;
+const desc = descricao ?? t(idioma, 'meta.descricao');
+const canonico = urlSite + url(idioma, caminho);
+const links = [
+  { href: url(idioma, '/') + '#jogos', rotulo: t(idioma, 'nav.jogos') },
+  { href: url(idioma, '/') + '#como-criamos', rotulo: t(idioma, 'nav.como') },
+  { href: url(idioma, '/imprensa/'), rotulo: t(idioma, 'nav.empresas') },
+  { href: url(idioma, '/contato/'), rotulo: t(idioma, 'nav.contato') },
+];
+const ano = new Date().getFullYear();
+---
+<!doctype html>
+<html lang={idioma === 'pt' ? 'pt-BR' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={desc} />
+    <meta name="theme-color" content="#0b0f17" />
+    {semIndexar && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonico} />
+    <link rel="alternate" hreflang="pt-BR" href={urlSite + url('pt', caminho)} />
+    <link rel="alternate" hreflang="en" href={urlSite + url('en', caminho)} />
+    <link rel="icon" type="image/png" sizes="32x32" href="/marca/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/marca/icone.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={nomeEstudio} />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonico} />
+    <meta property="og:image" content={urlSite + imagem} />
+    <meta property="og:locale" content={idioma === 'pt' ? 'pt_BR' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">{t(idioma, 'nav.pular')}</a>
+
+    <header class="cabecalho" id="cabecalho">
+      <div class="recipiente barra">
+        <a class="marca" href={url(idioma, '/')} aria-label={`${nomeEstudio} - ${t(idioma, 'nav.inicio')}`}>
+          <img src="/marca/simbolo.svg" alt="" width="70" height="33" />
+          <span>{nomeCurto}</span>
+        </a>
+        <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu" aria-label={t(idioma, 'nav.menu')}>
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="menu" id="menu" aria-label="Principal">
+          {links.map((l) => <a href={l.href}>{l.rotulo}</a>)}
+          <a class="idioma" href={url(outro, caminho)} hreflang={outro === 'pt' ? 'pt-BR' : 'en'} lang={outro === 'pt' ? 'pt-BR' : 'en'} aria-label={t(idioma, 'nav.idioma')}>
+            {t(idioma, 'nav.idiomaSigla')}
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <slot />
+    </main>
+
+    <footer class="rodape">
+      <div class="recipiente rodape-grade">
+        <div class="rodape-marca">
+          <img src="/marca/simbolo.svg" alt="" width="96" height="45" loading="lazy" />
+          <p class="rodape-nome">{nomeEstudio}</p>
+          <p class="suave">{lema}</p>
+          <p class="suave pequeno">{t(idioma, 'rod.ia')}</p>
+        </div>
+        <nav aria-label={t(idioma, 'rod.navegar')}>
+          <h2 class="rodape-titulo">{t(idioma, 'rod.navegar')}</h2>
+          <ul>
+            {links.map((l) => <li><a href={l.href}>{l.rotulo}</a></li>)}
+            <li><a href={url(outro, caminho)} hreflang={outro === 'pt' ? 'pt-BR' : 'en'}>{t(idioma, 'nav.idioma')}</a></li>
+          </ul>
+        </nav>
+        <nav aria-label={t(idioma, 'rod.jogos')}>
+          <h2 class="rodape-titulo">{t(idioma, 'rod.jogos')}</h2>
+          <ul>
+            {jogos.map((j) => <li><a href={url(idioma, `/jogos/${j.slug}/`)}>{j.nome}</a></li>)}
+          </ul>
+        </nav>
+        <div>
+          <h2 class="rodape-titulo">{t(idioma, 'rod.contato')}</h2>
+          <ul>
+            <li><a class="zap-rodape" href={urlWhatsapp(idioma)} target="_blank" rel="noopener"><IconeZap />{t(idioma, 'zap.botao')}</a></li>
+            <li><span class="tel-rodape">{telefoneExibicao}</span></li>
+            <li><a href={`mailto:${emailContato}`}>{emailContato}</a></li>
+            <li><a href={urlGithub} target="_blank" rel="noopener">GitHub</a> · <a href={urlLinkedin} target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href={url(idioma, '/contato/')}>{t(idioma, 'contato.titulo')}</a></li>
+            <li><a href={url(idioma, '/imprensa/')}>{t(idioma, 'nav.empresas')}</a></li>
+            <li><a href={url(idioma, '/instalar/')}>{t(idioma, 'rod.instalar')}</a></li>
+            <li><a href={url(idioma, '/privacidade/')}>{idioma === 'pt' ? 'Privacidade' : 'Privacy'}</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="recipiente rodape-base">
+        <span>© {ano} {nomeEstudio}. {t(idioma, 'rod.direitos')}</span>
+      </div>
+    </footer>
+
+    <script>
+      import '../lib/interacoes.ts';
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  .cabecalho { position: fixed; inset: 0 0 auto 0; height: var(--cabecalho); z-index: 50; transition: background 0.3s, border-color 0.3s, backdrop-filter 0.3s; border-bottom: 1px solid transparent; }
+  .cabecalho.rolou { background: rgba(11, 15, 23, 0.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: var(--borda); }
+  .barra { height: 100%; display: flex; align-items: center; justify-content: space-between; }
+  .marca { display: inline-flex; align-items: center; gap: 10px; color: #fff; font-family: var(--fonte-titulo); font-weight: 800; font-style: italic; font-size: 1.35rem; letter-spacing: 0.06em; text-decoration: none !important; }
+  .marca img { height: 32px; width: auto; }
+  .menu-botao { display: grid; gap: 5px; width: 46px; height: 46px; place-content: center; background: transparent; border: 1px solid var(--borda); border-radius: 12px; cursor: pointer; }
+  .menu-botao span { display: block; width: 22px; height: 2px; background: #fff; transition: transform 0.25s, opacity 0.25s; }
+  .menu-botao[aria-expanded='true'] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .menu-botao[aria-expanded='true'] span:nth-child(2) { opacity: 0; }
+  .menu-botao[aria-expanded='true'] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .menu { position: fixed; inset: var(--cabecalho) 0 auto 0; display: none; flex-direction: column; gap: 4px; padding: 16px 20px 24px; background: rgba(11, 15, 23, 0.97); border-bottom: 1px solid var(--borda); }
+  .menu.aberto { display: flex; }
+  .menu a { color: var(--texto); font-family: var(--fonte-titulo); font-weight: 700; font-size: 1.2rem; padding: 14px 4px; text-decoration: none; border-bottom: 1px solid var(--borda); }
+  .menu a:hover { color: var(--ciano); }
+  .menu .idioma { margin-top: 8px; align-self: flex-start; border: 1px solid var(--ciano); color: var(--ciano); border-radius: 10px; padding: 8px 18px; font-size: 1rem; }
+  @media (min-width: 860px) {
+    .menu-botao { display: none; }
+    .menu { position: static; display: flex; flex-direction: row; align-items: center; gap: 30px; padding: 0; background: none; border: 0; }
+    .menu a { font-size: 1rem; padding: 6px 0; border: 0; letter-spacing: 0.03em; }
+    .menu .idioma { margin: 0; padding: 6px 14px; }
+  }
+  main { display: block; }
+
+  .rodape { margin-top: 40px; border-top: 1px solid var(--borda); background: linear-gradient(180deg, transparent, rgba(8, 11, 18, 0.9)); padding-top: 64px; }
+  .rodape-grade { display: grid; grid-template-columns: 1fr; gap: 40px; }
+  @media (min-width: 760px) { .rodape-grade { grid-template-columns: 1.6fr 1fr 1fr 1.2fr; } }
+  .rodape-nome { font-family: var(--fonte-titulo); font-weight: 800; font-style: italic; font-size: 1.4rem; margin: 12px 0 4px; }
+  .rodape-titulo { font-size: 0.85rem; font-style: normal; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ciano); font-weight: 700; margin-bottom: 14px; }
+  .rodape ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .rodape a { color: var(--texto-suave); }
+  .rodape a:hover { color: #fff; }
+  .zap-rodape { display: inline-flex; align-items: center; gap: 8px; color: #fff !important; font-weight: 600; }
+  .tel-rodape { color: var(--texto-suave); user-select: text; }
+  .pequeno { font-size: 0.9rem; }
+  .rodape-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 40px 0; margin-top: 40px; border-top: 1px solid var(--borda); color: var(--texto-suave); font-size: 0.88rem; }
+</style>

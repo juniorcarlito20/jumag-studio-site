@@ -1,0 +1,42 @@
+---
+import { t } from '../i18n/textos';
+import { arquivoCaptura, type Captura, type Idioma } from '../dados/jogos';
+
+interface Props { capturas: Captura[]; pasta: string; idioma: Idioma; cor: string; nota?: string }
+const { capturas, pasta, idioma, cor, nota } = Astro.props;
+---
+<div class="galeria" style={`--cor:${cor}`}>
+  {nota && <p class="nota">{nota}</p>}
+  <ul class="grade">
+    {capturas.map((c, i) => (
+      <li class:list={['item', 'revelar', i === 0 && 'destaque']} style={`--atraso:${(i % 4) * 0.07}s`}>
+        <button type="button" data-ampliar={`/midia/${pasta}/capturas/${arquivoCaptura(c, idioma)}.webp`} data-alt={c[idioma]} aria-label={`${t(idioma, 'jogo.ampliar')}: ${c[idioma]}`}>
+          <img src={`/midia/${pasta}/capturas/${arquivoCaptura(c, idioma)}.webp`} alt={c[idioma]} loading="lazy" decoding="async" width="1920" height="864" />
+          <span class="legenda">{c[idioma]}</span>
+        </button>
+      </li>
+    ))}
+  </ul>
+  <dialog id="ampliada" aria-label={t(idioma, 'jogo.ampliar')}>
+    <form method="dialog"><button class="fechar" aria-label={t(idioma, 'jogo.fechar')}>×</button></form>
+    <figure><img src="" alt="" /><figcaption></figcaption></figure>
+  </dialog>
+</div>
+
+<style>
+  .grade { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .grade { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .grade { grid-template-columns: repeat(3, 1fr); } .destaque { grid-column: span 2; } }
+  .item button { position: relative; display: block; width: 100%; padding: 0; border: 1px solid var(--borda); border-radius: 18px; overflow: hidden; background: #0a0e17; cursor: zoom-in; transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s; }
+  .item button:hover { transform: translateY(-4px); border-color: var(--cor); box-shadow: 0 18px 40px -18px var(--cor); }
+  .item img { width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .destaque img { aspect-ratio: auto; min-height: 100%; }
+  .legenda { position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 16px 12px; text-align: left; color: #fff; font-size: 0.92rem; font-weight: 600; background: linear-gradient(180deg, transparent, rgba(5, 8, 14, 0.88)); }
+  .nota { font-size: 0.9rem; color: var(--texto-suave); margin: 0 0 18px; }
+  dialog { padding: 0; border: 0; background: transparent; max-width: min(1200px, 94vw); width: 100%; color: #fff; }
+  dialog::backdrop { background: rgba(4, 6, 10, 0.92); }
+  dialog figure { margin: 0; }
+  dialog img { width: 100%; max-height: 82vh; object-fit: contain; border-radius: 14px; }
+  dialog figcaption { text-align: center; padding: 12px; color: var(--texto-suave); }
+  .fechar { position: fixed; top: 14px; right: 14px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(11, 15, 23, 0.8); color: #fff; font-size: 1.8rem; line-height: 1; cursor: pointer; }
+</style>

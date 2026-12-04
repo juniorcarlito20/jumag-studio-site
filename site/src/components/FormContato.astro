@@ -1,0 +1,58 @@
+---
+import { t } from '../i18n/textos';
+import type { Idioma } from '../dados/jogos';
+import { apiUrl, emailContato, urlWhatsapp } from '../dados/estudio';
+
+interface Props {
+  idioma: Idioma;
+  tipoInicial?: 'amigo' | 'parceria' | 'imprensa';
+}
+const { idioma, tipoInicial = 'parceria' } = Astro.props;
+---
+<form class="contato painel" data-api-form data-api={apiUrl} data-endpoint="/api/contato" data-idioma={idioma} data-rotulo-enviando={t(idioma, 'contato.enviando')}>
+  <div class="armadilha" aria-hidden="true">
+    <label for="contato-site">Site</label>
+    <input id="contato-site" type="text" name="site" tabindex="-1" autocomplete="off" />
+  </div>
+  <div class="contato-linha">
+    <div class="campo">
+      <label for="contato-nome">{t(idioma, 'contato.nome')}</label>
+      <input id="contato-nome" type="text" name="nome" required autocomplete="name" />
+    </div>
+    <div class="campo">
+      <label for="contato-email">{t(idioma, 'contato.email')}</label>
+      <input id="contato-email" type="email" name="email" required autocomplete="email" inputmode="email" />
+    </div>
+  </div>
+  <div class="contato-linha">
+    <div class="campo">
+      <label for="contato-empresa">{t(idioma, 'contato.empresa')}</label>
+      <input id="contato-empresa" type="text" name="empresa" autocomplete="organization" />
+    </div>
+    <div class="campo">
+      <label for="contato-tipo">{t(idioma, 'contato.tipo')}</label>
+      <select id="contato-tipo" name="tipo">
+        <option value="parceria" selected={tipoInicial === 'parceria'}>{t(idioma, 'contato.tipo.parceria')}</option>
+        <option value="imprensa" selected={tipoInicial === 'imprensa'}>{t(idioma, 'contato.tipo.imprensa')}</option>
+        <option value="amigo" selected={tipoInicial === 'amigo'}>{t(idioma, 'contato.tipo.amigo')}</option>
+      </select>
+    </div>
+  </div>
+  <div class="campo">
+    <label for="contato-mensagem">{t(idioma, 'contato.mensagem')}</label>
+    <textarea id="contato-mensagem" name="mensagem" required minlength="10" rows="6"></textarea>
+  </div>
+  <button class="botao botao-principal" type="submit">{t(idioma, 'contato.botao')}</button>
+  <p class="estado estado-ok" data-estado="ok" role="status" hidden>{t(idioma, 'contato.sucesso')}</p>
+  <p class="estado estado-erro" data-estado="invalido" role="alert" hidden>{t(idioma, 'contato.invalido')}</p>
+  <p class="estado estado-erro" data-estado="erro" role="alert" hidden>
+    {t(idioma, 'contato.erro')} <a href={`mailto:${emailContato}`}>{emailContato}</a> {t(idioma, 'contato.erroZap')}: <a href={urlWhatsapp(idioma)} target="_blank" rel="noopener">WhatsApp</a>.
+  </p>
+  <p class="lgpd">{t(idioma, 'lgpd.aviso')} <a href={`mailto:${emailContato}`}>{emailContato}</a>.</p>
+</form>
+
+<style>
+  .contato { padding: clamp(22px, 5vw, 44px); }
+  .contato-linha { display: grid; gap: 0 18px; grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .contato-linha { grid-template-columns: 1fr 1fr; } }
+</style>

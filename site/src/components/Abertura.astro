@@ -1,0 +1,52 @@
+---
+import { t } from '../i18n/textos';
+import { url } from '../lib/rotas';
+import type { Idioma } from '../dados/jogos';
+import { nomeEstudio, lema } from '../dados/estudio';
+
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const rotulos = t(idioma, 'hero.rotulos').split(' · ');
+---
+<section class="abertura" aria-labelledby="titulo-abertura">
+  <video class="fundo" data-fundo autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1">
+    <source src="/midia/geral/abertura.webm" type="video/webm" />
+    <source src="/midia/geral/abertura.mp4" type="video/mp4" />
+  </video>
+  <div class="escurece"></div>
+  <div class="recipiente conteudo">
+    <img class="logo" src="/marca/logo.webp" alt={nomeEstudio} width="1100" height="605" fetchpriority="high" />
+    <p class="lema">{lema}</p>
+    <h1 id="titulo-abertura">{t(idioma, 'hero.titulo')}</h1>
+    <p class="sub">{t(idioma, 'hero.sub')}</p>
+    <ul class="rotulos" aria-label={t(idioma, 'hero.rotulos')}>
+      {rotulos.map((r) => <li>{r}</li>)}
+    </ul>
+    <div class="botoes">
+      <a class="botao botao-principal" href="#jogos">{t(idioma, 'hero.verJogos')}</a>
+      <a class="botao botao-fantasma" href={url(idioma, '/imprensa/')}>{t(idioma, 'hero.empresas')}</a>
+    </div>
+  </div>
+  <a class="rolar" href="#jogos" aria-label={t(idioma, 'hero.rolar')}><span></span></a>
+</section>
+
+<style>
+  .abertura { position: relative; min-height: 100svh; display: grid; align-items: center; overflow: hidden; padding: calc(var(--cabecalho) + 24px) 0 96px; isolation: isolate; background: radial-gradient(ellipse at 50% 30%, #16233b, var(--fundo) 70%); }
+  .fundo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -3; }
+  .escurece { position: absolute; inset: 0; z-index: -2; background:
+    radial-gradient(ellipse at 50% 38%, rgba(11, 15, 23, 0.35) 0%, rgba(11, 15, 23, 0.82) 70%),
+    linear-gradient(180deg, rgba(11, 15, 23, 0.55) 0%, rgba(11, 15, 23, 0.2) 40%, var(--fundo) 100%); }
+  .conteudo { text-align: center; display: grid; justify-items: center; }
+  .logo { width: min(560px, 86vw); height: auto; animation: entrada 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both; filter: drop-shadow(0 0 40px rgba(124, 108, 246, 0.35)); }
+  .lema { font-family: var(--fonte-titulo); font-weight: 700; letter-spacing: 0.32em; text-transform: uppercase; font-size: 0.9rem; color: var(--ciano); margin: 4px 0 26px; animation: entrada 1.2s 0.15s both; }
+  h1 { max-width: 20ch; font-size: clamp(1.9rem, 6.2vw, 3.7rem); animation: entrada 1.2s 0.28s both; text-shadow: 0 4px 40px rgba(0, 0, 0, 0.7); }
+  .sub { font-size: clamp(1.1rem, 2.6vw, 1.5rem); color: #d6def0; margin: 6px 0 22px; animation: entrada 1.2s 0.4s both; }
+  .rotulos { list-style: none; margin: 0 0 36px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; animation: entrada 1.2s 0.52s both; }
+  .rotulos li { padding: 6px 12px; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 999px; font-family: var(--fonte-titulo); font-weight: 700; letter-spacing: 0.08em; font-size: 0.78rem; text-transform: uppercase; background: rgba(11, 15, 23, 0.5); backdrop-filter: blur(6px); }
+  .botoes { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; animation: entrada 1.2s 0.64s both; }
+  .botoes .botao { min-width: 190px; }
+  .rolar { position: absolute; left: 50%; bottom: 28px; width: 28px; height: 46px; margin-left: -14px; border: 2px solid rgba(255, 255, 255, 0.4); border-radius: 16px; }
+  .rolar span { position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 4px; background: var(--ciano); animation: rola 1.8s infinite; }
+  @keyframes entrada { from { opacity: 0; transform: translateY(26px) scale(0.98); } to { opacity: 1; transform: none; } }
+  @keyframes rola { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(16px); } }
+</style>

@@ -1,0 +1,28 @@
+{
+  "name": "jumag-site",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "prebuild": "node scripts/presskit.mjs",
+    "build": "astro build",
+    "preview": "astro preview",
+    "start": "node servidor.mjs",
+    "presskit": "node scripts/presskit.mjs"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.3.0",
+    "@fontsource/saira": "^5.3.0",
+    "archiver": "^8.0.0",
+    "astro": "^7.4.13",
+    "serve": "^14.2.8"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "linkinator": "^8.1.0",
+    "playwright": "^1.65.1",
+    "sharp": "^0.35.5",
+    "typescript": "^6.0.3"
+  }
+}

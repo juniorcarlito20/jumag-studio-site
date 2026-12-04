@@ -1,0 +1,157 @@
+---
+import Base from '../layouts/Base.astro';
+import { t } from '../i18n/textos';
+import { url } from '../lib/rotas';
+import { jogos, type Idioma } from '../dados/jogos';
+import ContatoRedes from '../components/ContatoRedes.astro';
+import { nomeEstudio, lema, emailContato, anoFundacao, urlSite } from '../dados/estudio';
+
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const logos = [
+  { arquivo: '/marca/logo.webp', nome: 'Logo (WebP)', fundo: true },
+  { arquivo: '/marca/logo.svg', nome: 'Logo (SVG)', fundo: true },
+  { arquivo: '/marca/simbolo.svg', nome: idioma === 'pt' ? 'Símbolo (SVG)' : 'Symbol (SVG)', fundo: true },
+  { arquivo: '/marca/icone.png', nome: idioma === 'pt' ? 'Ícone (PNG)' : 'Icon (PNG)', fundo: false },
+];
+const ficha: [string, string][] = [
+  [t(idioma, 'imp.fichaNome'), nomeEstudio],
+  [t(idioma, 'imp.fichaFund'), String(anoFundacao)],
+  [t(idioma, 'imp.fichaFoco'), t(idioma, 'imp.fichaFocoV')],
+  [t(idioma, 'imp.fichaJogos'), jogos.map((j) => j.nome).join(' · ')],
+  ['Site', urlSite.replace('https://', '')],
+  [t(idioma, 'imp.fichaContato'), emailContato],
+];
+---
+<Base idioma={idioma} titulo={t(idioma, 'imp.titulo')} descricao={t(idioma, 'imp.sub')} caminho="/imprensa/">
+  <section class="secao pagina">
+    <div class="recipiente">
+      <span class="rotulo">Press kit</span>
+      <h1>{t(idioma, 'imp.titulo')}</h1>
+      <p class="suave intro">{t(idioma, 'imp.sub')}</p>
+
+      <div class="zip painel revelar">
+        <div>
+          <h2>{t(idioma, 'imp.zip')}</h2>
+          <p class="suave">{t(idioma, 'imp.zipTexto')}</p>
+        </div>
+        <a class="botao botao-principal" href="/presskit/jumag-presskit.zip" download>{t(idioma, 'imp.baixar')} · ZIP</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao fino">
+    <div class="recipiente">
+      <h2 class="revelar">{t(idioma, 'imp.ficha')}</h2>
+      <dl class="ficha painel revelar">
+        {ficha.map(([r, v]) => <div><dt>{r}</dt><dd>{v}</dd></div>)}
+        <div><dt>Tagline</dt><dd>{lema}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="secao fino">
+    <div class="recipiente">
+      <h2 class="revelar">{t(idioma, 'imp.jogos')}</h2>
+      <div class="jogos">
+        {jogos.map((j) => (
+          <article class="jogo painel revelar" style={`--cor:${j.cor}`}>
+            <p class="genero">{j.genero[idioma]} · {j.motor}</p>
+            <h3><a href={url(idioma, `/jogos/${j.slug}/`)}>{j.nome}</a></h3>
+            <h4>{t(idioma, 'imp.curta')}</h4>
+            <p>{j.descricaoCurta[idioma]}</p>
+            <h4>{t(idioma, 'imp.longa')}</h4>
+            <p class="suave">{j.descricaoLonga[idioma]}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="secao fino">
+    <div class="recipiente">
+      <h2 class="revelar">{t(idioma, 'imp.logos')}</h2>
+      <ul class="logos">
+        {logos.map((l) => (
+          <li class="revelar">
+            <a href={l.arquivo} download>
+              <span class="prev"><img src={l.arquivo} alt={l.nome} loading="lazy" /></span>
+              <span class="nome">{l.nome}<b>{t(idioma, 'imp.baixar')}</b></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="secao fino">
+    <div class="recipiente">
+      <h2 class="revelar">{t(idioma, 'imp.imagens')}</h2>
+      {jogos.map((j) => (
+        <div class="grupo" style={`--cor:${j.cor}`}>
+          <h3 class="revelar">{j.nome}</h3>
+          <ul class="imagens">
+            {j.capturas.map((c) => (
+              <li class="revelar">
+                <a href={`/midia/${j.pasta}/capturas/${c.arquivo}.webp`} download>
+                  <img src={`/midia/${j.pasta}/capturas/${c.arquivo}.webp`} alt={c[idioma]} loading="lazy" decoding="async" width="1920" height="864" />
+                  <span>{c[idioma]} <b>{t(idioma, 'imp.baixar')}</b></span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="recipiente">
+      <div class="parceria painel revelar">
+        <h2>{t(idioma, 'imp.parceria')}</h2>
+        <p class="suave">{t(idioma, 'imp.parceriaTexto')}</p>
+        <ContatoRedes idioma={idioma} />
+        <a class="botao botao-fantasma falar" href={url(idioma, '/contato/')}>{t(idioma, 'imp.falar')}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .pagina { padding-top: calc(var(--cabecalho) + 64px); padding-bottom: 40px; }
+  .fino { padding: clamp(40px, 7vw, 72px) 0; }
+  .intro { font-size: 1.2rem; max-width: 60ch; }
+  .zip { margin-top: 36px; display: grid; gap: 22px; align-items: center; background: linear-gradient(160deg, rgba(34, 211, 238, 0.1), rgba(168, 85, 247, 0.12)); border-color: rgba(34, 211, 238, 0.3); }
+  @media (min-width: 760px) { .zip { grid-template-columns: 1fr auto; } }
+  .zip h2 { font-size: 1.6rem; margin-bottom: 6px; }
+  .zip p { margin: 0; }
+  .ficha { margin: 24px 0 0; padding: 8px 28px; }
+  .ficha div { display: grid; gap: 4px; padding: 16px 0; border-bottom: 1px solid var(--borda); }
+  .ficha div:last-child { border: 0; }
+  @media (min-width: 700px) { .ficha div { grid-template-columns: 200px 1fr; gap: 24px; } }
+  .ficha dt { font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ciano); font-weight: 700; padding-top: 3px; }
+  .ficha dd { margin: 0; }
+  .jogos { display: grid; gap: 22px; margin-top: 24px; }
+  .jogo { border-left: 4px solid var(--cor); }
+  .jogo h3 { font-size: 1.9rem; margin-bottom: 14px; }
+  .jogo h3 a { color: #fff; }
+  .jogo h4 { font-size: 0.8rem; font-style: normal; letter-spacing: 0.18em; text-transform: uppercase; color: var(--cor); margin: 18px 0 6px; font-weight: 700; }
+  .genero { font-family: var(--fonte-titulo); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--texto-suave); margin: 0 0 6px; }
+  .logos { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 16px; grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 900px) { .logos { grid-template-columns: repeat(4, 1fr); } }
+  .logos a, .imagens a { display: block; border-radius: 16px; overflow: hidden; border: 1px solid var(--borda); background: rgba(255, 255, 255, 0.03); text-decoration: none; color: var(--texto); transition: transform 0.25s, border-color 0.25s; }
+  .logos a:hover, .imagens a:hover { transform: translateY(-3px); border-color: var(--ciano); }
+  .prev { display: grid; place-items: center; aspect-ratio: 4 / 3; padding: 18px; background: #070a11; }
+  .prev img { max-height: 100%; width: auto; object-fit: contain; }
+  .nome, .imagens span { display: grid; gap: 2px; padding: 12px 14px; font-size: 0.92rem; font-weight: 600; }
+  .logos b, .imagens b { font-size: 0.78rem; color: var(--ciano); letter-spacing: 0.1em; text-transform: uppercase; font-family: var(--fonte-titulo); }
+  .grupo { margin-top: 32px; }
+  .grupo h3 { color: var(--cor); font-size: 1.3rem; }
+  .imagens { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 900px) { .imagens { grid-template-columns: repeat(4, 1fr); } }
+  .imagens img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .parceria { text-align: center; padding: clamp(32px, 7vw, 72px); background: linear-gradient(160deg, rgba(34, 211, 238, 0.1), rgba(168, 85, 247, 0.14)); border-color: rgba(168, 85, 247, 0.35); }
+  .parceria p { max-width: 52ch; margin-inline: auto; }
+  .falar { margin-top: 20px; }
+  .email { font-family: var(--fonte-titulo); font-weight: 700; font-size: clamp(1.2rem, 4.4vw, 1.7rem); display: inline-block; margin: 8px 0 20px; word-break: break-all; }
+</style>

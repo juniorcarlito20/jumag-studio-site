@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import type { Idioma } from '../dados/jogos';
+import { jogos } from '../dados/jogos';
+import { url } from '../lib/rotas';
+import { nomeEstudio } from '../dados/estudio';
+
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const pt = idioma === 'pt';
+const titulo = pt ? 'Como instalar o APK' : 'How to install the APK';
+const passos = pt ? [
+  ['Toque em Baixar', 'Na página do jogo, toque no botão "Baixar para Android".'],
+  ['Se o navegador avisar', 'Ele pode dizer que o arquivo pode ser perigoso. É o aviso padrão para apps que vêm de fora da loja. Toque em "Baixar mesmo assim".'],
+  ['Abra o arquivo', 'Abra o arquivo baixado. Se o Android pedir, permita "Instalar apps desconhecidos" para o navegador que você usou.'],
+  ['Toque em Instalar', 'Pronto: o jogo aparece na tela inicial.'],
+] : [
+  ['Tap Download', 'On the game page, tap the "Download for Android" button.'],
+  ['If your browser warns you', 'It may say the file could be harmful. That is the standard warning for apps that come from outside the store. Tap "Download anyway".'],
+  ['Open the file', 'Open the downloaded file. If Android asks, allow "Install unknown apps" for the browser you used.'],
+  ['Tap Install', 'Done: the game shows up on your home screen.'],
+];
+---
+<Base idioma={idioma} titulo={titulo} descricao={pt ? 'Passo a passo para instalar os jogos da JUMAG no Android.' : 'Step by step to install JUMAG games on Android.'} caminho="/instalar/">
+  <section class="secao pagina">
+    <div class="recipiente texto-legal">
+      <span class="rotulo">{nomeEstudio}</span>
+      <h1>{titulo}</h1>
+      <ol class="passos">
+        {passos.map(([h, p], i) => (
+          <li class="painel"><span class="n" aria-hidden="true">{i + 1}</span><div><h2>{h}</h2><p>{p}</p></div></li>
+        ))}
+      </ol>
+      <h2 class="sub">{pt ? 'Bom saber' : 'Good to know'}</h2>
+      <ul>
+        {pt ? (<>
+          <li>Os jogos são <b>gratuitos</b>, não pedem cadastro e não coletam dados. Veja a <a href={url(idioma, '/privacidade/')}>política de privacidade</a>.</li>
+          <li>Requisitos: <b>Tiny Ninja Village</b> roda no Android 7 ou superior; <b>Futsal Legends</b> e <b>Last Shelter</b> precisam do Android 10 ou superior.</li>
+          <li><b>Para atualizar:</b> baixe a versão nova pelo site e instale por cima da antiga. Seu progresso fica salvo.</li>
+        </>) : (<>
+          <li>The games are <b>free</b>, ask for no sign-up and collect no data. See the <a href={url(idioma, '/privacidade/')}>privacy policy</a>.</li>
+          <li>Requirements: <b>Tiny Ninja Village</b> runs on Android 7 or higher; <b>Futsal Legends</b> and <b>Last Shelter</b> need Android 10 or higher.</li>
+          <li><b>To update:</b> download the new version from the website and install it over the old one. Your progress is kept.</li>
+        </>)}
+      </ul>
+      <h2 class="sub">{pt ? 'Os jogos' : 'The games'}</h2>
+      <ul class="jogos">
+        {jogos.map((j) => <li><a href={url(idioma, `/jogos/${j.slug}/`)}>{j.nome}</a></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .texto-legal { max-width: 760px; }
+  .passos { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 14px; }
+  .passos li { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: start; }
+  .passos h2 { font-size: 1.25rem; margin: 0 0 4px; }
+  .passos p { margin: 0; color: var(--texto); }
+  .n { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--ciano); color: #06222a; font-family: var(--fonte-titulo); font-weight: 800; }
+  .sub { margin-top: 2.2rem; font-size: 1.35rem; }
+  .texto-legal li { margin: 0.5rem 0; }
+  .jogos { list-style: none; padding: 0; }
+</style>

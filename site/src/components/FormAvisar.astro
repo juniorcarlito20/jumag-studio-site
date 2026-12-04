@@ -1,0 +1,60 @@
+---
+import { t } from '../i18n/textos';
+import { jogos, type Idioma } from '../dados/jogos';
+import { apiUrl, emailContato } from '../dados/estudio';
+
+interface Props {
+  idioma: Idioma;
+  /** Slug do jogo já escolhido (na página do jogo). Vazio = deixa escolher. */
+  jogo?: string;
+  titulo?: boolean;
+}
+const { idioma, jogo = '', titulo = true } = Astro.props;
+const id = `avisar-${jogo || 'geral'}`;
+const pendentes = jogos.filter((j) => j.situacao !== 'disponivel');
+---
+<div class="avisar painel">
+  {titulo && (
+    <>
+      <h2>{t(idioma, 'avisar.titulo')}</h2>
+      <p class="suave">{t(idioma, 'avisar.sub')}</p>
+    </>
+  )}
+  <form data-api-form data-api={apiUrl} data-endpoint="/api/avisar" data-idioma={idioma} data-rotulo-enviando={t(idioma, 'avisar.enviando')} novalidate={false}>
+    <div class="armadilha" aria-hidden="true">
+      <label for={`${id}-site`}>Site</label>
+      <input id={`${id}-site`} type="text" name="site" tabindex="-1" autocomplete="off" />
+    </div>
+    <div class="avisar-linha">
+      <div class="campo">
+        <label for={`${id}-email`}>{t(idioma, 'avisar.email')}</label>
+        <input id={`${id}-email`} type="email" name="email" required autocomplete="email" inputmode="email" placeholder={idioma === 'pt' ? 'voce@exemplo.com' : 'you@example.com'} />
+      </div>
+      {jogo || pendentes.length === 0 ? (
+        <input type="hidden" name="jogo" value={jogo ?? 'todos'} />
+      ) : (
+        <div class="campo">
+          <label for={`${id}-jogo`}>{t(idioma, 'avisar.jogo')}</label>
+          <select id={`${id}-jogo`} name="jogo">
+            <option value="todos">{t(idioma, 'avisar.todos')}</option>
+            {pendentes.map((j) => <option value={j.slug}>{j.nome}</option>)}
+          </select>
+        </div>
+      )}
+    </div>
+    <button class="botao botao-principal" type="submit">{t(idioma, 'avisar.botao')}</button>
+    <p class="estado estado-ok" data-estado="ok" role="status" hidden>{t(idioma, 'avisar.sucesso')}</p>
+    <p class="estado estado-erro" data-estado="invalido" role="alert" hidden>{t(idioma, 'avisar.invalido')}</p>
+    <p class="estado estado-erro" data-estado="erro" role="alert" hidden>
+      {t(idioma, 'avisar.erro')} <a href={`mailto:${emailContato}`}>{emailContato}</a>.
+    </p>
+    <p class="lgpd">{t(idioma, 'lgpd.aviso')} <a href={`mailto:${emailContato}`}>{emailContato}</a>.</p>
+  </form>
+</div>
+
+<style>
+  .avisar { max-width: 760px; margin-inline: auto; padding: clamp(24px, 5vw, 44px); background: linear-gradient(160deg, rgba(34, 211, 238, 0.08), rgba(168, 85, 247, 0.09)); border-color: rgba(34, 211, 238, 0.28); }
+  .avisar h2 { font-size: clamp(1.6rem, 4.4vw, 2.3rem); }
+  .avisar-linha { display: grid; gap: 0 16px; grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .avisar-linha { grid-template-columns: 1.4fr 1fr; } }
+</style>
